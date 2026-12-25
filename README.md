@@ -1,122 +1,150 @@
 # CostLu
 
-![CostLu 首页设计预览](docs/preview-home.png)
+> 本地证件与收据收藏：把每一张重要的纸安静收好。
 
-> 上图为按实际布局参数生成的设计预览，最终效果以 APK 运行画面为准。
+![CostLu banner](docs/banner.png)
 
-CostLu 是一款用 Kotlin 从零编写的本地证件与收据收藏工具。它把“收好一件东西”做成极简、安静的动作：石灰白纸面、黑色墨字、Playfair Display 艺术字母，以及无描边、无液态效果的纯色按钮。
+[![License](https://img.shields.io/badge/license-PolyForm%20Noncommercial%201.0.0-111111)](LICENSE)
+[![Latest release](https://img.shields.io/github/v/release/tourisain/CostLu?color=111111)](https://github.com/tourisain/CostLu/releases/latest)
+![Platform](https://img.shields.io/badge/Android-8.0%2B-3DDC84)
+![Language](https://img.shields.io/badge/Kotlin-7F52FF?logo=kotlin&logoColor=white)
+
+[下载 APK](https://github.com/tourisain/CostLu/releases/latest) · [更新日志](CHANGELOG.md) · [问题反馈](https://github.com/tourisain/CostLu/issues) · [参与贡献](CONTRIBUTING.md)
+
+## 简介
+
+CostLu 是一款用 Kotlin 从零编写的本地证件与收据收藏工具，界面围绕「收好一件东西」这一动作设计：石灰白纸面、墨黑文字、Playfair Display 艺术字母，以及无描边、无液态效果的纯色按钮。它不依赖 Jetpack Compose，全部界面由 Android `View` / `Canvas` 绘制。
 
 - 应用名：**CostLu**
 - 包名：`com.tourisain.costlu`
-- 最低系统：Android 8.0（API 26）
-- 目标系统：Android 15（API 35）
 - 当前版本：**1.0.3**（versionCode 4）
+- 最低系统：Android 8.0（API 26） · 目标系统：Android 15（API 35）
 
-## 设计
+## 特性
 
-- 全身石灰白（lime-white）纸面与黑墨，没有第二种强调色
-- 顶栏删除了应用图标和任何中文副标题，只剩最左侧的 **CostLu** 艺术字
-- 软件名与最右侧设置圆钮在同一水平中线上对齐
-- 首页只保留：品牌字、收藏索引、收藏列表、一个黑色加号
-- 没有底部导航、统计卡、搜索框、页脚或装饰性大图
-- 所有按钮为纯色平面按钮，无描边、无外框、无液态折射
-- 图标为石灰白纸面 + 居中的黑色 Playfair 艺术字母 **CL**
-- 字体：品牌与金额使用 Playfair Display，中文使用系统衬线字体，标签使用轻量无衬线
+- 证件与收据两类收藏，各带常用类别。
+- 记录名称、类别、签发 / 开具方、编号、日期；证件支持有效期，收据支持人民币金额。
+- 备注与相册影像；支持正反两面，图片压缩后存入应用私有目录。
+- 收藏列表按日期倒序，点击进入详情，详情右上角编辑；编辑页可删除单条记录，删除前二次确认。
+- 设置页只保留导出备份、导入备份与「关于 CostLu」。
+- 备份为 ZIP（`costlu.json` + 影像），可在另一台设备完整恢复；恢复前会二次确认并替换当前全部收藏。
+- 无账户、无网络权限、无广告；资料只保存在本机。
 
-## 功能
+## 预览
 
-- 证件与收据两类收藏，各带常用类别
-- 名称、类别、签发 / 开具方、编号、日期
-- 证件支持有效期；收据支持金额（人民币）
-- 备注与相册影像；支持正反两面，图片压缩后存进应用私有目录
-- 收藏列表按日期倒序排列，点击进入详情，详情右上角编辑
-- 编辑页可删除单条收藏，删除前二次确认
-- 设置里只有三项：导出备份、导入备份、关于 CostLu
-- 设置行不显示副标题，也不显示底部隐私说明
-- 备份为 ZIP（`costlu.json` + 影像），可完整迁移到另一台设备
-- 无账户、无网络权限、无广告；资料只在本机
+![CostLu 首页设计预览](docs/preview-home.png)
+
+> 图为按实际布局参数生成的设计预览，最终效果以 APK 运行画面为准。
+
+## 下载安装
+
+最新版 APK 通过 [GitHub Releases](https://github.com/tourisain/CostLu/releases/latest) 发布：
+
+- `CostLu-1.0.3.apk`（[下载](https://github.com/tourisain/CostLu/releases/download/v1.0.3/CostLu-1.0.3.apk)）
+- SHA-256：
+
+```text
+12b939991934c9a2ca2bcd521dd0cd11d53eaaa07d76dfa47e5fe5d3af4a9320  CostLu-1.0.3.apk
+```
+
+```bash
+adb install -r CostLu-1.0.3.apk
+```
+
+如果手机上安装过使用其他签名密钥构建的 CostLu，需要先卸载旧版；同一密钥的后续版本可直接覆盖安装。
 
 ## 数据与备份
 
 - 数据文件：应用私有目录 `files/costlu.json`
 - 影像目录：应用私有目录 `files/photos/`
-- 备份：设置 → 导出备份，选择一个目标位置，生成 `CostLu-backup-YYYYMMDD.zip`
-- 恢复：设置 → 导入备份，确认后会替换当前全部收藏
-- 应用关闭系统自动备份（`allowBackup=false`），避免资料在不知情的情况下离开本机
+- 导出：设置 → 导出备份，选择目标位置，生成 `CostLu-backup-YYYYMMDD.zip`
+- 恢复：设置 → 导入备份，确认后替换当前全部收藏
+- 已关闭系统自动备份（`allowBackup=false`），资料不会在不知情的情况下离开本机
 
-## 安装
+## 构建
 
-发行版 APK 在 `dist/`：
+本项目不使用 Gradle，而是通过 `scripts/release.sh` 直接调用 Kotlin 编译器与 Android SDK 工具链。环境要求：
 
-```text
-dist/CostLu-1.0.3.apk
-dist/CostLu-1.0.3.apk.sha256
-dist/CostLu-1.0.3-verify.txt
-```
+- JDK 17+、Kotlin 编译器与 `kotlin-stdlib.jar`
+- R8 / D8、`aapt2`、`zipalign`、`apksigner`、`zip`、`unzip`、`python3`
+- API 35 与 API 34 扩展 `android.jar`
 
-SHA-256：
-
-```text
-eae4f9d66d5b1de5c7424f4801f1ab5fe5adc2ee8ddbacaedda14fd1b4eb01f4  CostLu-1.0.3.apk
-```
-
-直接传到手机点击安装，或：
+脚本默认读取 `/root/timefan-tools/` 下的工具路径，可用环境变量（`KOTLINC_BIN`、`KOTLIN_STDLIB`、`ANDROID_JAR`、`LINK_JAR`、`R8_JAR`）覆盖。
 
 ```bash
-adb install -r dist/CostLu-1.0.3.apk
-```
-
-如果手机上装过用其他签名密钥构建的 CostLu，需要先卸载旧版；同一签名密钥的后续版本可直接覆盖安装。
-
-## 构建与自动版本
-
-本机是 arm64，Google 的 x86_64 aapt2 无法运行，因此项目使用 Ubuntu 原生 arm64 aapt2 + Java d8/apksigner 构建，产物是正常的、已签名的发行 APK。
-
-```bash
-bash scripts/release.sh --initial   # 首次构建：保持当前版本，签名并校验
+bash scripts/release.sh --initial   # 首次构建：保持当前版本
 bash scripts/release.sh             # 之后每次发版：versionCode +1，补丁号 +1
-bash scripts/release.sh --minor     # 次版本更新，例如 1.0.3 -> 1.1.0
-bash scripts/release.sh --major     # 主版本更新，例如 1.4.2 -> 2.0.0
-bash scripts/release.sh --rebuild   # 同版本重构建（需要 --force 才覆盖已有 APK）
+bash scripts/release.sh --minor     # 次版本更新
+bash scripts/release.sh --major     # 主版本更新
+bash scripts/release.sh --rebuild   # 同版本重构建
 ```
 
-版本规则符合 Android 要求：
+构建流程会执行签名校验、zipalign 校验、包名 / 版本 / targetSdk 校验，并输出 SHA-256 与校验报告到 `dist/`。**发布签名密钥不在仓库中**，请使用自己的密钥库；首次构建脚本会在 `keystore/` 生成密钥与密码文件，请自行备份。
 
-- `versionCode` 是单调递增整数，每次正常发版自动 +1
-- `versionName` 是可读的语义化版本 `major.minor.patch`
-- 两者在 aapt2 link 时写入 AndroidManifest
-- 当前版本记录在 `version.properties`，构建成功后自动回写
-- 构建流程自动执行签名校验、zipalign 校验、包名 / 版本 / targetSdk 校验，并生成 SHA-256 与校验报告
+## 项目结构
 
-## 签名
+```text
+app/src/main/
+  java/com/tourisain/costlu/
+    MainActivity.kt
+    Haptics.kt
+    data/
+      Record.kt              收藏记录模型
+      RecordStore.kt         JSON 存储与备份
+    ui/
+      BackdropView.kt        纸面背景
+      Palette.kt             石灰白 / 墨黑配色
+      Ui.kt                  字体与绘制工具
+      Controls.kt            按钮与控件
+      HomeScreen.kt          首页列表
+      DetailScreen.kt        详情页
+      EditorScreen.kt        新增 / 编辑
+      Overlays.kt            设置与关于
+  assets/fonts/              Playfair Display 与 OFL 许可
+  res/                       图标与主题资源
+docs/                        横幅、预览图与设计资源脚本
+scripts/release.sh           版本 + 构建 + 签名 + 校验
+version.properties           当前发行版本
+```
 
-- 密钥库：`keystore/costlu-release.jks`
-- 别名：`costlu`
-- 密码：`keystore/keystore.properties`（权限 600）
-- 签名算法：RSA 4096，SHA-384，有效期 10000 天
+## 技术栈
 
-**务必备份 `keystore/`。** 丢失密钥后，未来版本无法覆盖安装已安装的 CostLu，只能卸载重装。
+- Kotlin，纯 Android `View` / `Canvas`，无 Jetpack Compose 依赖
+- Playfair Display 字体（OFL 1.1）与系统中文衬线 / 无衬线字体
+- 本地 JSON 存储与 ZIP 备份（`java.util.zip`）
 
-## 许可
+## 权限与隐私
 
-- Playfair Display：SIL Open Font License 1.1，许可见 `app/src/main/assets/fonts/OFL.txt`
-- 应用本身由 tourisain 编写，联系方式：`tourisain@163.com`
+- 仅申请 `VIBRATE` 权限，用于触感反馈。
+- **无网络权限**、无账户、无广告、无统计。
+- 所有收藏与影像只在本机应用私有目录；导出备份需要用户手动选择目标位置。
 
-## 开源许可
+## 第三方与致谢
 
-本项目**源代码**采用 [PolyForm Noncommercial License 1.0.0](LICENSE)（该许可属于「源码可用」许可，并非 OSI 定义的开源许可）：
+- Playfair Display：SIL Open Font License 1.1。
+- Android SDK / 系统 API：Apache License 2.0。
 
-- 可以自由学习、研究、修改、二次开发和再分发；
-- **仅限非商业用途**；任何商业使用都必须事先取得作者的书面许可；
+完整声明见 [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)。
+
+## 许可证
+
+本项目**源代码**采用 [PolyForm Noncommercial License 1.0.0](LICENSE)。这是一项「源码可用」许可证，**并非 OSI 认可的开源许可证**。
+
+- 可以出于非商业目的自由学习、研究、修改、二次开发和再分发；
+- **禁止任何商业使用**；商业使用必须事先取得作者的书面许可；
 - 再分发或发布修改版本时，须保留本许可证及原有的版权与署名声明。
 
-如需商业授权，请联系作者：tourisain <tourisain@163.com>。
+商业授权请联系作者：tourisain <tourisain@163.com>。
 
 Copyright © 2026 tourisain
 
-注意：
+本仓库不包含发布签名密钥（`*.jks`、`keystore.properties`）与构建产物；APK 仅通过 Releases 提供。第三方组件与字体仍遵循各自原有的许可证。
 
-- 本仓库不包含发布签名密钥（`*.jks`、`keystore.properties`、`local.properties`）与构建产物，自行构建请使用自己的签名配置。
-- 第三方组件、字体、素材仍遵循其原有许可证，详见正文中的第三方声明 / 许可与署名或仓库内的许可文件。
-- 特别注意：`third_party/p7zip/` 以及由它构建的 `app/src/main/jniLibs/libp7zip.so` 等属于第三方代码，遵循 GNU LGPL 2.1 / GPL 2.0 及 unRAR 许可限制，**不受本项目的非商业许可覆盖**；再分发时须同时遵守其原有许可并提供对应源码。
+## 参与贡献
 
+欢迎通过 [Issues](https://github.com/tourisain/CostLu/issues) 反馈问题或提出建议，也欢迎提交 Pull Request。请先阅读 [CONTRIBUTING.md](CONTRIBUTING.md) 与 [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md)；安全问题请按 [SECURITY.md](SECURITY.md) 私下报告。
+
+## 联系
+
+- 作者：tourisain
+- 邮箱：tourisain@163.com
