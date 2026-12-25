@@ -1,0 +1,20 @@
+build/
+.gradle/
+*.iml
+.idea/
+
+# Local build output & IDE files
+.gradle/
+.kotlin/
+build/
+dist/
+.idea/
+*.iml
+local.properties
+
+# Release signing material (never commit)
+*.jks
+*.keystore
+keystore.properties
+signing/
+keystore/
